@@ -28,12 +28,12 @@ function MemberCard({ member, index }) {
     >
       <div className="flex items-start gap-3">
         <div className="relative">
-          <div className="avatar w-12 h-12 text-base">
+          <div className={`avatar avatar-${(parseInt(member.id) % 8) + 1} w-12 h-12 text-base`}>
             {member.full_name.split(' ').map(n => n[0]).join('')}
           </div>
           {member.jersey_number && (
-            <span className="absolute -bottom-1 -right-1 w-5 h-5 gradient-emerald rounded-full text-white flex items-center justify-center font-black border-2 border-[var(--bg-card)]"
-              style={{ fontSize: '0.55rem' }}>
+            <span className="absolute -bottom-1 -right-1 w-5 h-5 gradient-emerald rounded-full text-white flex items-center justify-center font-black border-2 tabular-nums"
+              style={{ fontSize: '0.55rem', borderColor: 'var(--bg-card-solid)' }}>
               {member.jersey_number}
             </span>
           )}

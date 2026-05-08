@@ -9,6 +9,7 @@ const pageTitles = {
   '/dashboard': 'Dashboard',
   '/events': 'Événements',
   '/events/new': 'Nouvel événement',
+  '/polls': 'Sondages',
   '/team': 'Mon Équipe',
   '/messages': 'Messages',
   '/profile': 'Mon Profil',

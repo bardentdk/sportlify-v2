@@ -143,3 +143,149 @@ export const mockUser = {
   bio: 'Passionné de football depuis 15 ans. Capitaine de l\'équipe réserve pendant 3 saisons.',
   email: 'demo@sportlify.app',
 }
+
+export const mockPolls = [
+  {
+    id: 'poll-1',
+    question: 'Quel maillot pour le match de samedi ?',
+    description: 'On a deux jeux disponibles. Préférence ?',
+    emoji: '👕',
+    type: 'single',
+    closes_at: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString(),
+    created_at: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+    author: { full_name: 'Pierre Lefebvre', position: 'Coach', avatarIdx: 8 },
+    total_votes: 9,
+    my_vote: 'a',
+    options: [
+      { id: 'a', label: 'Maillot vert classique', votes: 6, voters: ['AM', 'LB', 'TP', 'HM', 'ML', 'AS'] },
+      { id: 'b', label: 'Maillot blanc extérieur', votes: 3, voters: ['ND', 'PL', 'JL'] },
+    ],
+  },
+  {
+    id: 'poll-2',
+    question: 'Restaurant d\'équipe : quel jour vous arrange ?',
+    description: 'Soirée pour fêter la mi-saison. On vise un vendredi soir.',
+    emoji: '🍕',
+    type: 'multi',
+    closes_at: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    author: { full_name: 'Alexandre Martin', position: 'Capitaine', avatarIdx: 1 },
+    total_votes: 11,
+    my_vote: null,
+    options: [
+      { id: 'a', label: 'Vendredi 12 janvier', votes: 7, voters: ['LB','TP','HM','ML','AS','ND','FD'] },
+      { id: 'b', label: 'Vendredi 19 janvier', votes: 4, voters: ['JL','KR','PL','RB'] },
+      { id: 'c', label: 'Vendredi 26 janvier', votes: 2, voters: ['AS','ND'] },
+    ],
+  },
+  {
+    id: 'poll-3',
+    question: 'Qui apporte les boissons samedi ?',
+    description: '6 packs d\'eau, 2 packs d\'isotonique. Volontaires ?',
+    emoji: '💧',
+    type: 'single',
+    closes_at: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    created_at: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+    author: { full_name: 'Pierre Lefebvre', position: 'Coach', avatarIdx: 8 },
+    total_votes: 4,
+    my_vote: null,
+    options: [
+      { id: 'a', label: 'Lucas Bernard', votes: 3, voters: ['AM','TP','HM'] },
+      { id: 'b', label: 'Hugo Moreau', votes: 1, voters: ['LB'] },
+      { id: 'c', label: 'Je suis dispo', votes: 0, voters: [] },
+    ],
+  },
+  {
+    id: 'poll-4',
+    question: 'Horaire d\'entraînement préféré ?',
+    description: 'Pour la prochaine saison.',
+    emoji: '⏰',
+    type: 'single',
+    closes_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    created_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    author: { full_name: 'Alexandre Martin', position: 'Capitaine', avatarIdx: 1 },
+    total_votes: 12,
+    my_vote: 'b',
+    closed: true,
+    options: [
+      { id: 'a', label: 'Mardi 19h', votes: 4, voters: ['AM','LB','TP','HM'] },
+      { id: 'b', label: 'Mercredi 20h', votes: 7, voters: ['ML','AS','ND','PL','JL','KR','FD'] },
+      { id: 'c', label: 'Jeudi 19h30', votes: 1, voters: ['RB'] },
+    ],
+  },
+]
+
+export const mockCarpools = {
+  'evt-3': {
+    seatsOffered: 9,
+    seatsTaken: 6,
+    drivers: [
+      {
+        id: 'd1',
+        driver: { full_name: 'Lucas Bernard', avatarIdx: 2 },
+        departure: 'Place de la République',
+        time: '13:00',
+        seats: 4,
+        passengers: [
+          { full_name: 'Florian David', avatarIdx: 5 },
+          { full_name: 'Hugo Moreau', avatarIdx: 4 },
+          { full_name: 'Maxime Laurent', avatarIdx: 6 },
+        ],
+      },
+      {
+        id: 'd2',
+        driver: { full_name: 'Pierre Lefebvre', avatarIdx: 8 },
+        departure: 'Métro Châtelet',
+        time: '13:15',
+        seats: 3,
+        passengers: [
+          { full_name: 'Antoine Simon', avatarIdx: 7 },
+          { full_name: 'Nicolas Dubois', avatarIdx: 3 },
+        ],
+      },
+      {
+        id: 'd3',
+        driver: { full_name: 'Alexandre Martin', avatarIdx: 1 },
+        departure: 'Gare du Nord',
+        time: '13:30',
+        seats: 2,
+        passengers: [
+          { full_name: 'Thomas Petit', avatarIdx: 4 },
+        ],
+      },
+    ],
+    waiting: [
+      { full_name: 'Romain Bertrand', avatarIdx: 3 },
+    ],
+  },
+}
+
+export const mockMvpVotes = {
+  'evt-4': {
+    isOpen: true,
+    closesAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    totalVotes: 8,
+    myVote: null,
+    candidates: [
+      { id: '5', name: 'Maxime Laurent', votes: 4, position: 'Milieu', jersey: 10, reason: 'Doublé décisif' },
+      { id: '6', name: 'Antoine Simon', votes: 3, position: 'Attaquant', jersey: 9, reason: 'But + assist' },
+      { id: '1', name: 'Alexandre Martin', votes: 1, position: 'Gardien', jersey: 1, reason: 'Arrêt sur penalty' },
+    ],
+  },
+}
+
+export const mockTeamFund = {
+  balance: 247.50,
+  monthlyContribution: 5,
+  recentTransactions: [
+    { id: 't1', label: 'Cotisation janvier', amount: 60, type: 'in', date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: 't2', label: 'Maillots flocage', amount: -85, type: 'out', date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString() },
+    { id: 't3', label: 'Boissons match dom.', amount: -22.50, type: 'out', date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString() },
+  ],
+}
+
+export const mockMvpHistory = [
+  { eventTitle: 'vs AS Vincennes', date: '15 déc.', mvp: { name: 'Antoine Simon', jersey: 9 }, votes: 9 },
+  { eventTitle: 'vs FC Boulogne', date: '8 déc.', mvp: { name: 'Maxime Laurent', jersey: 10 }, votes: 7 },
+  { eventTitle: 'vs Olympique 95', date: '1 déc.', mvp: { name: 'Alexandre Martin', jersey: 1 }, votes: 11 },
+]

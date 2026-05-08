@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, Calendar, Users, MessageSquare, User,
-  Trophy, LogOut, ChevronRight, Zap, X
+  Trophy, LogOut, ChevronRight, Zap, X, Vote
 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Avatar } from '@/components/ui/Avatar'
@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation'
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/events', icon: Calendar, label: 'Événements' },
+  { href: '/polls', icon: Vote, label: 'Sondages', badge: '3' },
   { href: '/team', icon: Users, label: 'Équipe' },
   { href: '/messages', icon: MessageSquare, label: 'Messages' },
   { href: '/profile', icon: User, label: 'Mon Profil' },
@@ -70,7 +71,7 @@ export function Sidebar({ mobileOpen, onMobileClose }) {
 
       {/* Nav */}
       <nav className="flex-1 px-3 space-y-0.5">
-        {navItems.map(({ href, icon: Icon, label }) => {
+        {navItems.map(({ href, icon: Icon, label, badge }) => {
           const active = pathname === href || pathname.startsWith(href + '/')
           return (
             <Link
@@ -80,11 +81,16 @@ export function Sidebar({ mobileOpen, onMobileClose }) {
               className={`sidebar-link ${active ? 'active' : ''}`}
             >
               <Icon size={18} />
-              <span>{label}</span>
+              <span className="flex-1">{label}</span>
+              {badge && !active && (
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 tabular-nums">
+                  {badge}
+                </span>
+              )}
               {active && (
                 <motion.div
                   layoutId="sidebar-indicator"
-                  className="ml-auto w-1.5 h-1.5 rounded-full bg-emerald-500"
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-500"
                 />
               )}
             </Link>

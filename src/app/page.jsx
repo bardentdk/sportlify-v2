@@ -6,97 +6,95 @@ import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import {
   Zap, Calendar, Users, MessageSquare, TrendingUp,
-  CheckCircle, ArrowRight, Trophy, Shield, Bell,
-  Star, ChevronRight, Play
+  CheckCircle, ArrowRight, Trophy, Bell,
+  Star, ChevronRight, Play, BarChart3, Vote, Car, Award
 } from 'lucide-react'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 
 const features = [
   {
     icon: Calendar,
-    title: 'Planification d\'événements',
-    description: 'Créez des matchs, entraînements et réunions en quelques clics. Gérez vos convocations facilement.',
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-500/10',
+    title: 'Planification fluide',
+    description: 'Créez matchs, entraînements et réunions. Convocations envoyées automatiquement.',
+    accent: 'emerald',
   },
   {
     icon: CheckCircle,
-    title: 'Suivi des présences',
-    description: 'Chaque joueur indique sa disponibilité. Visualisez en temps réel qui sera présent.',
-    color: 'text-blue-500',
-    bg: 'bg-blue-500/10',
+    title: 'Présences en un clic',
+    description: 'Chaque joueur indique sa disponibilité. Visualisez l\'effectif en temps réel.',
+    accent: 'blue',
   },
   {
     icon: MessageSquare,
-    title: 'Communication d\'équipe',
-    description: 'Messagerie intégrée, annonces importantes, tout en un seul endroit pour votre équipe.',
-    color: 'text-purple-500',
-    bg: 'bg-purple-500/10',
+    title: 'Communication unifiée',
+    description: 'Messagerie d\'équipe, annonces épinglées. Fini les groupes WhatsApp.',
+    accent: 'purple',
   },
   {
-    icon: TrendingUp,
-    title: 'Statistiques & Performances',
-    description: 'Suivez les stats de présence, les résultats et les performances de votre équipe.',
-    color: 'text-amber-500',
-    bg: 'bg-amber-500/10',
+    icon: Vote,
+    title: 'Sondages collaboratifs',
+    description: 'Décidez à plusieurs : couleur du maillot, restaurant, horaires...',
+    accent: 'amber',
   },
   {
-    icon: Users,
-    title: 'Gestion de l\'effectif',
-    description: 'Fiches joueurs complètes, rôles, numéros de maillot et informations de contact.',
-    color: 'text-rose-500',
-    bg: 'bg-rose-500/10',
+    icon: Car,
+    title: 'Covoiturage intégré',
+    description: 'Pour les déplacements, trouvez un siège ou proposez le vôtre en un clin d\'œil.',
+    accent: 'rose',
   },
   {
-    icon: Bell,
-    title: 'Notifications intelligentes',
-    description: 'Rappels automatiques avant les événements, alertes de présence faible, et plus encore.',
-    color: 'text-cyan-500',
-    bg: 'bg-cyan-500/10',
+    icon: Award,
+    title: 'Vote MVP & stats',
+    description: 'Élisez le joueur du match. Suivez stats, buts, passes, présence.',
+    accent: 'cyan',
   },
 ]
 
+const accentClasses = {
+  emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-500', ring: 'ring-emerald-500/20' },
+  blue: { bg: 'bg-blue-500/10', text: 'text-blue-500', ring: 'ring-blue-500/20' },
+  purple: { bg: 'bg-purple-500/10', text: 'text-purple-500', ring: 'ring-purple-500/20' },
+  amber: { bg: 'bg-amber-500/10', text: 'text-amber-500', ring: 'ring-amber-500/20' },
+  rose: { bg: 'bg-rose-500/10', text: 'text-rose-500', ring: 'ring-rose-500/20' },
+  cyan: { bg: 'bg-cyan-500/10', text: 'text-cyan-500', ring: 'ring-cyan-500/20' },
+}
+
 const stats = [
   { value: '50K+', label: 'Sportifs actifs' },
-  { value: '2,800+', label: 'Équipes' },
+  { value: '2 800+', label: 'Équipes' },
   { value: '98%', label: 'Satisfaction' },
   { value: '120K+', label: 'Événements créés' },
 ]
 
 const steps = [
   { step: '01', title: 'Créez votre équipe', desc: 'Inscrivez-vous et créez votre équipe en 30 secondes.' },
-  { step: '02', title: 'Invitez vos joueurs', desc: 'Partagez un code d\'invitation simple à vos coéquipiers.' },
-  { step: '03', title: 'Planifiez & communiquez', desc: 'Créez vos événements et restez connectés facilement.' },
+  { step: '02', title: 'Invitez vos joueurs', desc: 'Partagez un code d\'invitation à vos coéquipiers.' },
+  { step: '03', title: 'Planifiez & jouez', desc: 'Créez vos événements et restez connectés.' },
 ]
 
 export default function LandingPage() {
-  const heroRef = useRef(null)
   const titleRef = useRef(null)
   const subtitleRef = useRef(null)
 
   useEffect(() => {
     if (!titleRef.current || !subtitleRef.current) return
 
-    const tl = gsap.timeline({ delay: 0.2 })
-    tl.fromTo(
-      titleRef.current.querySelectorAll('.word'),
-      { y: 60, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.08, duration: 0.8, ease: 'power3.out' }
-    )
-    tl.fromTo(
-      subtitleRef.current,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
-      '-=0.4'
-    )
+    gsap.set('.hero-word', { y: 80, opacity: 0 })
+    gsap.set(subtitleRef.current, { y: 20, opacity: 0 })
+    gsap.set('.hero-cta', { y: 20, opacity: 0 })
+
+    const tl = gsap.timeline({ delay: 0.15 })
+    tl.to('.hero-word', { y: 0, opacity: 1, stagger: 0.07, duration: 0.85, ease: 'power3.out' })
+      .to(subtitleRef.current, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.4')
+      .to('.hero-cta', { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, ease: 'power2.out' }, '-=0.3')
 
     return () => tl.kill()
   }, [])
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ background: 'var(--bg)' }}>
       {/* Navbar */}
-      <nav className="fixed top-0 inset-x-0 z-50 h-16 glass border-b border-[var(--border)]">
+      <nav className="fixed top-0 inset-x-0 z-50 h-16 glass border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 gradient-emerald rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
@@ -107,23 +105,22 @@ export default function LandingPage() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-7">
             {['Fonctionnalités', 'Comment ça marche', 'Tarifs'].map(item => (
-              <a key={item} href="#" className="text-sm font-medium hover:text-emerald-500 transition-colors"
+              <a key={item} href="#" className="text-sm font-medium transition-colors hover:text-emerald-500"
                 style={{ color: 'var(--text-secondary)' }}>
                 {item}
               </a>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
-            <Link href="/login" className="hidden sm:block text-sm font-semibold hover:text-emerald-500 transition-colors"
+            <Link href="/login" className="hidden sm:inline-flex h-9 items-center px-3 text-sm font-semibold transition-colors hover:text-emerald-500"
               style={{ color: 'var(--text-secondary)' }}>
               Connexion
             </Link>
-            <Link href="/register"
-              className="btn-primary text-sm px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
+            <Link href="/register" className="btn btn-primary h-9 px-4">
               Commencer <ArrowRight size={14} />
             </Link>
           </div>
@@ -131,128 +128,157 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero */}
-      <section ref={heroRef} className="relative pt-32 pb-24 px-4 overflow-hidden">
-        {/* Background blobs */}
+      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 px-4">
+        {/* Decorative blobs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-20"
+          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl"
             style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }} />
-          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full opacity-10"
-            style={{ background: 'radial-gradient(circle, #059669 0%, transparent 70%)' }} />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full opacity-15 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #34d399 0%, transparent 70%)' }} />
         </div>
 
         <div className="relative max-w-5xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-emerald-500/30 text-emerald-500 text-sm font-semibold mb-8"
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border-emerald-500/30 mb-7"
+            style={{ borderColor: 'rgba(16,185,129,0.3)' }}
           >
-            <Star size={14} className="fill-emerald-500" />
-            La plateforme N°1 pour les équipes sportives
+            <Star size={12} className="fill-emerald-500 text-emerald-500" />
+            <span className="text-xs font-semibold text-emerald-500">La plateforme N°1 des équipes amateurs</span>
           </motion.div>
 
-          <h1 ref={titleRef} className="text-5xl sm:text-7xl font-black leading-tight tracking-tight mb-6"
+          <h1 ref={titleRef}
+            className="text-[44px] sm:text-7xl lg:text-8xl font-black leading-[1.05] tracking-[-0.03em] mb-6 text-balance"
             style={{ color: 'var(--text-primary)' }}>
-            {['Gérez', 'votre', 'équipe,'].map((word, i) => (
-              <span key={i} className="word inline-block mr-4 sm:mr-6">{word}</span>
-            ))}
+            <span className="hero-word inline-block">Gérez</span>{' '}
+            <span className="hero-word inline-block">votre</span>{' '}
+            <span className="hero-word inline-block">équipe,</span>
             <br />
-            {['libérez', 'votre', 'jeu.'].map((word, i) => (
-              <span key={i} className={`word inline-block mr-4 sm:mr-6 ${i >= 0 ? 'gradient-text' : ''}`}>{word}</span>
-            ))}
+            <span className="hero-word inline-block gradient-text">libérez</span>{' '}
+            <span className="hero-word inline-block gradient-text">votre</span>{' '}
+            <span className="hero-word inline-block gradient-text">jeu.</span>
           </h1>
 
-          <p ref={subtitleRef} className="text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+          <p ref={subtitleRef}
+            className="text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed text-pretty"
             style={{ color: 'var(--text-secondary)' }}>
-            Planifiez vos événements, gérez les présences, communiquez avec votre équipe.
-            Tout ce dont votre club a besoin, en un seul endroit.
+            Planifiez vos événements, gérez les présences, communiquez avec vos joueurs.
+            Tout ce dont votre club a besoin, pensé pour vous.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Link href="/register"
-              className="btn-primary px-8 py-3.5 rounded-xl text-base inline-flex items-center gap-2 shadow-xl shadow-emerald-500/20">
-              Créer mon équipe gratuitement
-              <ArrowRight size={18} />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link href="/register" className="hero-cta btn btn-primary h-12 px-7 text-base">
+              Créer mon équipe gratuitement <ArrowRight size={18} />
             </Link>
-            <Link href="/dashboard"
-              className="btn-secondary px-8 py-3.5 rounded-xl text-base inline-flex items-center gap-2">
-              <Play size={16} className="text-emerald-500" />
-              Voir la démo
+            <Link href="/dashboard" className="hero-cta btn btn-secondary h-12 px-7 text-base">
+              <Play size={15} className="text-emerald-500" />
+              Voir la démo live
             </Link>
-          </motion.div>
+          </div>
+
+          <p className="hero-cta mt-5 text-xs" style={{ color: 'var(--text-muted)' }}>
+            Gratuit · Sans carte bancaire · Configuration en 30 secondes
+          </p>
 
           {/* App preview */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="mt-16 relative"
+            transition={{ delay: 1.1, duration: 0.8, ease: 'easeOut' }}
+            className="mt-16 sm:mt-20 relative max-w-5xl mx-auto"
           >
-            <div className="glass-elevated rounded-3xl overflow-hidden border border-[var(--border)] max-w-4xl mx-auto">
-              <div className="h-8 flex items-center gap-2 px-4 border-b border-[var(--border)] bg-[var(--bg-secondary)]">
+            <div className="absolute -inset-px rounded-3xl bg-gradient-to-b from-emerald-500/30 to-transparent blur-xl opacity-50 -z-10" />
+            <div className="glass-elevated rounded-2xl sm:rounded-3xl overflow-hidden">
+              {/* Browser chrome */}
+              <div className="h-9 flex items-center gap-2 px-4 border-b" style={{ borderColor: 'var(--border)', background: 'var(--bg-secondary)' }}>
                 <div className="flex gap-1.5">
-                  {['bg-red-500', 'bg-amber-500', 'bg-emerald-500'].map(c => (
-                    <div key={c} className={`w-3 h-3 rounded-full ${c}`} />
+                  {['#ef4444', '#f59e0b', '#10b981'].map(c => (
+                    <div key={c} className="w-3 h-3 rounded-full" style={{ background: c }} />
                   ))}
                 </div>
+                <div className="ml-4 px-3 py-1 rounded-md text-xs font-mono" style={{ background: 'var(--bg)', color: 'var(--text-muted)' }}>
+                  sportlify.app/dashboard
+                </div>
               </div>
-              <div className="p-4 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                {/* Mini dashboard preview */}
-                <div className="sm:col-span-2 space-y-3">
+              {/* Content */}
+              <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                <div className="md:col-span-2 space-y-3">
+                  {/* Team header */}
                   <div className="card p-4">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-8 h-8 gradient-emerald rounded-lg flex items-center justify-center">
-                        <Trophy size={14} className="text-white" />
+                      <div className="w-10 h-10 gradient-emerald rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                        <Trophy size={18} className="text-white" />
                       </div>
                       <div>
                         <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>FC Spartans</p>
                         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Football · 12 joueurs</p>
                       </div>
+                      <div className="ml-auto flex gap-1.5">
+                        {[1,2,3,4].map(i => (
+                          <div key={i} className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-[10px] font-bold text-white avatar-${i}`}
+                            style={{ borderColor: 'var(--bg-card-solid)' }}>
+                            {['AM','LB','TP','HM'][i-1]}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      {[{ v: '8V', c: 'text-emerald-500' }, { v: '3N', c: 'text-amber-500' }, { v: '2D', c: 'text-red-500' }].map(s => (
-                        <div key={s.v} className="text-center p-2 rounded-xl bg-[var(--bg-secondary)]">
-                          <p className={`text-lg font-black ${s.c}`}>{s.v}</p>
+                      {[
+                        { label: 'V', val: 8, color: '#10b981' },
+                        { label: 'N', val: 3, color: '#f59e0b' },
+                        { label: 'D', val: 2, color: '#ef4444' },
+                      ].map(s => (
+                        <div key={s.label} className="rounded-xl p-2.5 text-center" style={{ background: 'var(--bg-secondary)' }}>
+                          <p className="text-[10px] font-semibold" style={{ color: 'var(--text-muted)' }}>{s.label}</p>
+                          <p className="text-xl font-black" style={{ color: s.color }}>{s.val}</p>
                         </div>
                       ))}
                     </div>
                   </div>
+                  {/* Next event */}
                   <div className="card p-4">
-                    <p className="text-xs font-semibold mb-3" style={{ color: 'var(--text-muted)' }}>PROCHAIN ÉVÉNEMENT</p>
+                    <p className="text-[10px] font-semibold mb-2 tracking-wider" style={{ color: 'var(--text-muted)' }}>PROCHAIN MATCH</p>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-                        <Calendar size={18} className="text-emerald-500" />
+                      <div className="w-12 h-12 rounded-xl flex flex-col items-center justify-center bg-red-500/10">
+                        <span className="text-[9px] font-bold text-red-500">SAM</span>
+                        <span className="text-base font-black leading-none text-red-500">14</span>
                       </div>
                       <div className="flex-1">
-                        <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Match vs FC Eagles</p>
-                        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Dans 2 jours · Domicile</p>
+                        <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>vs FC Eagles</p>
+                        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Stade Municipal · 14h00</p>
                       </div>
-                      <div className="flex gap-1">
-                        {['bg-emerald-500', 'bg-emerald-500', 'bg-red-500'].map((c, i) => (
-                          <div key={i} className={`w-5 h-5 ${c} rounded-full border-2 border-[var(--bg-card)]`} />
-                        ))}
+                      <div className="text-right">
+                        <p className="text-base font-black text-emerald-500">75%</p>
+                        <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>présence</p>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div className="card p-4">
-                    <p className="text-xs font-semibold mb-2" style={{ color: 'var(--text-muted)' }}>PRÉSENCE</p>
-                    <div className="text-3xl font-black text-emerald-500">87%</div>
-                    <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>ce mois</p>
-                  </div>
-                  <div className="card p-4">
-                    <p className="text-xs font-semibold mb-2" style={{ color: 'var(--text-muted)' }}>MESSAGES</p>
-                    <div className="space-y-2">
-                      {['Coach: RDV 14h!', 'Alex: 🏆 Victoire!'].map(m => (
-                        <p key={m} className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>{m}</p>
+                    <p className="text-[10px] font-semibold mb-2 tracking-wider" style={{ color: 'var(--text-muted)' }}>SONDAGE EN COURS</p>
+                    <p className="text-sm font-bold mb-3" style={{ color: 'var(--text-primary)' }}>🍕 Restau d'équipe ?</p>
+                    <div className="space-y-1.5">
+                      {[{ l: 'Pizza Place', p: 60 }, { l: 'Le Bistrot', p: 30 }].map(o => (
+                        <div key={o.l}>
+                          <div className="flex justify-between text-xs mb-1">
+                            <span style={{ color: 'var(--text-secondary)' }}>{o.l}</span>
+                            <span className="font-bold text-emerald-500">{o.p}%</span>
+                          </div>
+                          <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--bg-secondary)' }}>
+                            <div className="h-full gradient-emerald" style={{ width: `${o.p}%` }} />
+                          </div>
+                        </div>
                       ))}
                     </div>
+                  </div>
+                  <div className="card p-4">
+                    <p className="text-[10px] font-semibold mb-2 tracking-wider" style={{ color: 'var(--text-muted)' }}>ANNONCE</p>
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      🏆 <strong style={{ color: 'var(--text-primary)' }}>Coach :</strong> RDV samedi à 13h pour l'échauffement. Maillot vert.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -262,95 +288,105 @@ export default function LandingPage() {
       </section>
 
       {/* Stats */}
-      <section className="py-16 px-4 border-y border-[var(--border)]" style={{ background: 'var(--bg-secondary)' }}>
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <section className="py-14 px-4 border-y" style={{ borderColor: 'var(--border)', background: 'var(--bg-secondary)' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               className="text-center"
             >
-              <div className="text-4xl font-black gradient-text mb-1">{stat.value}</div>
-              <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>{stat.label}</div>
+              <div className="text-3xl sm:text-4xl font-black gradient-text mb-1">{stat.value}</div>
+              <div className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>{stat.label}</div>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* Features */}
-      <section className="py-24 px-4">
+      <section className="py-20 sm:py-28 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <motion.span
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl sm:text-5xl font-black mb-4"
+              className="inline-block text-sm font-bold text-emerald-500 mb-3 uppercase tracking-wider"
+            >
+              Fonctionnalités
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl sm:text-5xl font-black mb-4 tracking-tight text-balance"
               style={{ color: 'var(--text-primary)' }}
             >
-              Tout ce qu'il vous faut
+              Tout ce qu'il vous faut, <span className="gradient-text">rien de superflu.</span>
             </motion.h2>
-            <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-              Des outils puissants pensés pour les équipes sportives amateurs et semi-pro.
+            <p className="text-base sm:text-lg" style={{ color: 'var(--text-secondary)' }}>
+              Des outils pensés pour les équipes amateurs et semi-pro qui veulent jouer mieux ensemble.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="card p-6 cursor-default"
-              >
-                <div className={`w-12 h-12 ${feature.bg} rounded-2xl flex items-center justify-center mb-4`}>
-                  <feature.icon size={22} className={feature.color} />
-                </div>
-                <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--text-primary)' }}>
-                  {feature.title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {feature.description}
-                </p>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {features.map((feature, i) => {
+              const a = accentClasses[feature.accent]
+              return (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: i * 0.06 }}
+                  className="card card-hover p-6"
+                >
+                  <div className={`w-11 h-11 ${a.bg} rounded-xl flex items-center justify-center mb-4`}>
+                    <feature.icon size={20} className={a.text} />
+                  </div>
+                  <h3 className="font-bold text-lg mb-2 tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {feature.description}
+                  </p>
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="py-24 px-4" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="py-20 sm:py-28 px-4" style={{ background: 'var(--bg-secondary)' }}>
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-black mb-4" style={{ color: 'var(--text-primary)' }}>
-              3 étapes pour commencer
+          <div className="text-center mb-14">
+            <span className="inline-block text-sm font-bold text-emerald-500 mb-3 uppercase tracking-wider">
+              En 3 étapes
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
+              Lancez votre équipe en 30 secondes.
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {steps.map((step, i) => (
               <motion.div
                 key={step.step}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
+                transition={{ delay: i * 0.12 }}
                 className="relative"
               >
-                {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-6 left-full w-full h-px border-t-2 border-dashed border-emerald-500/30 z-0" />
-                )}
                 <div className="relative z-10">
-                  <div className="w-12 h-12 gradient-emerald rounded-2xl flex items-center justify-center text-white font-black text-sm mb-4 shadow-lg shadow-emerald-500/20">
+                  <div className="w-12 h-12 gradient-emerald rounded-2xl flex items-center justify-center text-white font-black text-sm mb-4 shadow-lg shadow-emerald-500/25">
                     {step.step}
                   </div>
-                  <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
-                  <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{step.desc}</p>
+                  <h3 className="font-bold text-lg mb-2 tracking-tight" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{step.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -359,30 +395,28 @@ export default function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-4">
+      <section className="py-20 sm:py-28 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="card p-12 relative overflow-hidden"
+            className="card p-10 sm:p-14 relative overflow-hidden"
           >
-            <div className="absolute inset-0 opacity-5"
-              style={{ background: 'radial-gradient(circle at 50% 0%, #10b981 0%, transparent 60%)' }} />
+            <div className="absolute inset-0 opacity-50 pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse at top, rgba(16,185,129,0.15) 0%, transparent 60%)' }} />
             <div className="relative">
               <div className="w-16 h-16 gradient-emerald rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-emerald-500/30 animate-float">
                 <Zap size={28} className="text-white" />
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h2 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight text-balance" style={{ color: 'var(--text-primary)' }}>
                 Prêt à transformer votre équipe ?
               </h2>
-              <p className="text-lg mb-8" style={{ color: 'var(--text-secondary)' }}>
-                Rejoignez des milliers d'équipes qui utilisent Sportlify pour mieux s'organiser.
+              <p className="text-base sm:text-lg mb-8" style={{ color: 'var(--text-secondary)' }}>
+                Rejoignez des milliers d'équipes qui s'organisent mieux avec Sportlify.
               </p>
-              <Link href="/register"
-                className="btn-primary px-8 py-4 rounded-xl text-base inline-flex items-center gap-2">
-                Commencer gratuitement
-                <ChevronRight size={18} />
+              <Link href="/register" className="btn btn-primary h-12 px-7 text-base">
+                Commencer gratuitement <ChevronRight size={18} />
               </Link>
             </div>
           </motion.div>
@@ -390,7 +424,7 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-4 border-t border-[var(--border)]">
+      <footer className="py-8 px-4 border-t" style={{ borderColor: 'var(--border)' }}>
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 gradient-emerald rounded-lg flex items-center justify-center">
@@ -400,12 +434,12 @@ export default function LandingPage() {
               Sport<span className="gradient-text">lify</span>
             </span>
           </div>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
             © 2025 Sportlify. Fait avec ❤️ pour les sportifs.
           </p>
-          <div className="flex gap-6">
+          <div className="flex gap-5">
             {['Confidentialité', 'CGU', 'Contact'].map(l => (
-              <a key={l} href="#" className="text-sm hover:text-emerald-500 transition-colors"
+              <a key={l} href="#" className="text-xs transition-colors hover:text-emerald-500"
                 style={{ color: 'var(--text-muted)' }}>{l}</a>
             ))}
           </div>

@@ -8,7 +8,14 @@ import { useAuth } from '@/contexts/AuthContext'
 import { formatDistanceToNow, format } from 'date-fns'
 import { fr } from 'date-fns/locale'
 
+function avatarColorFromName(name) {
+  let hash = 0
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash)
+  return (Math.abs(hash) % 8) + 1
+}
+
 function MessageBubble({ msg, isMine }) {
+  const colorIdx = avatarColorFromName(msg.user.full_name)
   const isAnnouncement = msg.type === 'announcement'
 
   if (isAnnouncement) {
@@ -44,7 +51,7 @@ function MessageBubble({ msg, isMine }) {
       className={`flex gap-3 ${isMine ? 'flex-row-reverse' : 'flex-row'}`}
     >
       {!isMine && (
-        <div className="avatar w-8 h-8 text-xs flex-shrink-0 self-end">
+        <div className={`avatar avatar-${colorIdx} w-8 h-8 text-xs flex-shrink-0 self-end`}>
           {msg.user.full_name.split(' ').map(n => n[0]).join('')}
         </div>
       )}
